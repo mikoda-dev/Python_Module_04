@@ -8,11 +8,16 @@ def ft_ancient_text() -> None:
         print("Usage: ft_ancient_text.py <file>")
         return
     print("=== Cyber Archives Recovery ===")
+    print(f"Accessing file {sys.argv[1]}")
     try:
-        with open(sys.argv[1], "r") as file:
-            print(f"Accessing file {sys.argv[1]}")
-            print(f"---\n\n{file.read()}\n\n---")
+        file = open(sys.argv[1], "r")
+        print(f"---\n\n{file.read()}\n\n---")
+        file.close()
         print(f"File '{sys.argv[1]}' closed.")
+    except IsADirectoryError as e:
+        print(f"Error opening directory '{sys.argv[1]}': {e}")
+    except UnicodeDecodeError as e:
+        print(f"Error reading file '{sys.argv[1]}': {e}")
     except FileNotFoundError as e:
         print(f"Error opening file '{sys.argv[1]}': {e}")
     except PermissionError as e:
