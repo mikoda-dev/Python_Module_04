@@ -29,7 +29,7 @@ def ft_ancient_text() -> None:
 def ft_archive_creation(data: str) -> None:
     file: typing.IO[str] | None = None
     print("Transform data:")
-    data_list: list[str] = data.splitlines()
+    data_list: list[str] = data.split("\n")
     data_list = [line + "#" for line in data_list]
     new_data: str = "\n".join(data_list)
     print(f"---\n\n{new_data}\n\n---")
@@ -44,9 +44,9 @@ def ft_archive_creation(data: str) -> None:
         finally:
             file.close()
     except OSError as e:
-        print(f"Error opening file '{new_file}': {e}")
+        print(f"Error saving file '{new_file}': {e}")
     else:
-        print(f"Saving data to '{new_file}'")
+        print(f"Data saved in file '{new_file}'")
 
 
 def main() -> None:
