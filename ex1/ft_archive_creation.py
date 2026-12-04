@@ -41,8 +41,11 @@ def ft_archive_creation(data: str) -> None:
         print(f"Error writing file '{new_file}': {e}")
     finally:
         if file:
-            file.close()
-            print(f"Saving data to '{new_file}'")
+            try:
+                file.close()
+                print(f"Saving data to '{new_file}'")
+            except OSError as e:
+                print(f"Error closing file '{new_file}': {e}")
 
 
 def main() -> None:
