@@ -23,6 +23,8 @@ def ft_ancient_text() -> None:
         print(f"Error opening file '{sys.argv[1]}': {e}")
     except PermissionError as e:
         print(f"Error opening file '{sys.argv[1]}': {e}")
+    except OSError as e:
+        print(f"Error opening file '{sys.argv[1]}': {e}")
 
 
 def main() -> None:
