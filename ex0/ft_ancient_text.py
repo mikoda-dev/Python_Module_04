@@ -3,7 +3,7 @@ import typing
 
 
 def ft_ancient_text() -> None:
-    file: typing.IO[str]
+    file: typing.IO[str] | None = None
     if len(sys.argv) != 2:
         print("Usage: ft_ancient_text.py <file>")
         return
@@ -12,15 +12,14 @@ def ft_ancient_text() -> None:
     try:
         file = open(sys.argv[1], "r")
         print(f"---\n\n{file.read()}\n\n---")
-        file.close()
-        print(f"File '{sys.argv[1]}' closed.")
-    except (IsADirectoryError, FileNotFoundError, PermissionError) as e:
-        print(f"Error opening file '{sys.argv[1]}': {e}")
     except UnicodeDecodeError as e:
         print(f"Error reading file '{sys.argv[1]}': {e}")
-        file.close()
     except OSError as e:
         print(f"Error opening file '{sys.argv[1]}': {e}")
+    finally:
+        if file is not None:
+            file.close()
+        print(f"File '{sys.argv[1]}' closed.")
 
 
 def main() -> None:
