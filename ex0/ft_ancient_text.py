@@ -15,9 +15,10 @@ def ft_ancient_text() -> None:
         file.close()
         print(f"File '{sys.argv[1]}' closed.")
     except IsADirectoryError as e:
-        print(f"Error opening directory '{sys.argv[1]}': {e}")
+        print(f"Error opening file '{sys.argv[1]}': {e}")
     except UnicodeDecodeError as e:
         print(f"Error reading file '{sys.argv[1]}': {e}")
+        file.close()
     except FileNotFoundError as e:
         print(f"Error opening file '{sys.argv[1]}': {e}")
     except PermissionError as e:
