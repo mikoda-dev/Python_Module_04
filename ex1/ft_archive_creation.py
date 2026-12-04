@@ -5,7 +5,7 @@ import typing
 def ft_ancient_text() -> None:
     file: typing.IO[str] | None = None
     if len(sys.argv) != 2:
-        print("Usage: ft_ancient_text.py <file>")
+        print("Usage: ft_archive_creation.py <file>")
         return
     print("=== Cyber Archives Recovery & Preservation ===")
     print(f"Accessing file {sys.argv[1]}")
@@ -15,8 +15,10 @@ def ft_ancient_text() -> None:
         print(f"---\n\n{data}\n\n---")
     except UnicodeDecodeError as e:
         print(f"Error reading file '{sys.argv[1]}': {e}")
+        return
     except OSError as e:
         print(f"Error opening file '{sys.argv[1]}': {e}")
+        return
     finally:
         if file is not None:
             file.close()
@@ -25,6 +27,7 @@ def ft_ancient_text() -> None:
 
 
 def ft_archive_creation(data: str) -> None:
+    file: typing.IO[str] | None = None
     print("Transform data:")
     data_list: list[str] = data.split("\n")
     data_list = [line + "#" for line in data_list]
@@ -40,7 +43,7 @@ def ft_archive_creation(data: str) -> None:
     except OSError as e:
         print(f"Error writing file '{new_file}': {e}")
     finally:
-        if file:
+        if file is not None:
             try:
                 file.close()
                 print(f"Saving data to '{new_file}'")
