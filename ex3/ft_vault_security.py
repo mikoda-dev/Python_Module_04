@@ -1,5 +1,5 @@
 def secure_archive(
-    file_name: str, op_mode: str, content: str = ""
+    file_name: str, op_mode: str = "r", content: str = ""
 ) -> tuple[bool, str]:
     tuple_bool: bool
     tuple_str: str
