@@ -65,7 +65,7 @@ if __name__ == "__main__":
     try:
         main()
     except KeyboardInterrupt:
-        print("\nuser interrupt program using Ctrl + C")
+        sys.stderr.write("\n[STDERR] user interrupt program using Ctrl + C")
     except Exception as e:
-        print("undefined Error occur")
-        print(f"{e.__class__.__name__}: {e}")
+        sys.stderr.write("[STDERR] undefined Error occur")
+        sys.stderr.write(f"[STDERR] {e.__class__.__name__}: {e}")
