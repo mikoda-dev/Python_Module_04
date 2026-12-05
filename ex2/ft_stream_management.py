@@ -45,9 +45,9 @@ def ft_archive_creation(data: str) -> None:
         print("Not saving data.")
         return
     try:
+        print(f"Saving data to '{new_file}'")
         file = open(new_file, "w")
         try:
-            print(f"Saving data to '{new_file}'")
             file.write(new_data)
         finally:
             file.close()
