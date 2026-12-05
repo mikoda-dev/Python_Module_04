@@ -5,7 +5,7 @@ import typing
 def ft_input(message: str) -> str:
     sys.stdout.write(message)
     sys.stdout.flush()
-    input_str: typing.IO[str] = sys.stdin.readline().rstrip("\n")
+    input_str: str = sys.stdin.readline().rstrip("\n")
     return input_str
 
 
@@ -62,10 +62,10 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    # try:
-    main()
-    # except KeyboardInterrupt:
-    #     print("\nuser interrupt program using Ctrl + C")
-    # except Exception as e:
-    #     print("undefined Error occur")
-    #     print(f"{e.__class__.__name__}: {e}")
+    try:
+        main()
+    except KeyboardInterrupt:
+        print("\nuser interrupt program using Ctrl + C")
+    except Exception as e:
+        print("undefined Error occur")
+        print(f"{e.__class__.__name__}: {e}")
