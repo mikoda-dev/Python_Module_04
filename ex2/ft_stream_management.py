@@ -2,7 +2,7 @@ import sys
 import typing
 
 
-def ft_input(message: str) -> str:
+def ft_input(message: str = "") -> str:
     sys.stdout.write(message)
     sys.stdout.flush()
     input_str: str = sys.stdin.readline().rstrip("\n")
