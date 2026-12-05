@@ -14,7 +14,7 @@ def secure_archive(
             elif op_mode == "w":
                 file.write(content)
                 tuple_str = content
-    except (OSError, UnicodeDecodeError, ValueError) as e:
+    except (OSError, UnicodeDecodeError) as e:
         tuple_bool = False
         tuple_str = str(e)
     else:
