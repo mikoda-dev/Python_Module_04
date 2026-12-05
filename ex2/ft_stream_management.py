@@ -53,6 +53,7 @@ def ft_archive_creation(data: str) -> None:
             file.close()
     except OSError as e:
         sys.stderr.write(f"[STDERR] Error saving file '{new_file}': {e}\n")
+        sys.stderr.write("Data not saved.\n")
     else:
         print(f"Data saved in file '{new_file}'")
 
@@ -65,7 +66,7 @@ if __name__ == "__main__":
     try:
         main()
     except KeyboardInterrupt:
-        sys.stderr.write("\n[STDERR] user interrupt program using Ctrl + C")
+        sys.stderr.write("\n[STDERR] user interrupt program using Ctrl + C\n")
     except Exception as e:
-        sys.stderr.write("[STDERR] undefined Error occur")
-        sys.stderr.write(f"[STDERR] {e.__class__.__name__}: {e}")
+        sys.stderr.write("[STDERR] undefined Error occur\n")
+        sys.stderr.write(f"[STDERR] {e.__class__.__name__}: {e}\n")
