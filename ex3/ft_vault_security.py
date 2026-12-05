@@ -1,8 +1,9 @@
-def secure_archive():
-    pass
+def secure_archive() -> tuple[bool, str]:
+    tmp_tuple: tuple[bool, str] = (True, "hoge")
+    return tmp_tuple
 
 
-def ft_vault_security():
+def ft_vault_security() -> None:
     pass
 
 
