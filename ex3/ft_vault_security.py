@@ -3,6 +3,10 @@ def secure_archive(
 ) -> tuple[bool, str]:
     tuple_bool: bool
     tuple_str: str
+    if op_mode not in ["r", "w"]:
+        tuple_bool = False
+        tuple_str = f"invalid mode: '{op_mode}'"
+        return (tuple_bool, tuple_str)
     try:
         with open(file_name, op_mode) as file:
             if op_mode == "r":
@@ -13,8 +17,6 @@ def secure_archive(
     except OSError as e:
         tuple_bool = False
         tuple_str = str(e)
-    except ValueError:
-        raise
     else:
         tuple_bool = True
     return (tuple_bool, tuple_str)
@@ -22,20 +24,16 @@ def secure_archive(
 
 def main() -> None:
     print("=== Cyber Archives Security ===")
-    try:
-        print("\nUsing 'secure_archive' to read from a nonexistent file:")
-        print(secure_archive("/not/existing/file", "r"))
-        print("\nUsing 'secure_archive' to read from an inaccessible file:")
-        print(secure_archive("/etc/shadow", "r"))
-        print("\nUsing 'secure_archive' to read from a regular file:")
-        print(secure_archive("ancient_fragment.txt", "r"))
-        print("\nUsing 'secure_archive' "
-              "to write previous content to a new file:")
-        print(secure_archive(
-            "hogehoge.txt", "w", "Content successfully written to file"
-            ))
-    except ValueError as e:
-        print(f"{e.__class__.__name__}: {e}")
+    print("\nUsing 'secure_archive' to read from a nonexistent file:")
+    print(secure_archive("/not/existing/file", "r"))
+    print("\nUsing 'secure_archive' to read from an inaccessible file:")
+    print(secure_archive("/etc/shadow", "r"))
+    print("\nUsing 'secure_archive' to read from a regular file:")
+    print(secure_archive("ancient_fragment.txt", "r"))
+    print("\nUsing 'secure_archive' to write previous content to a new file:")
+    print(secure_archive(
+        "hogehoge.txt", "w", "Content successfully written to file"
+        ))
 
 
 if __name__ == "__main__":
