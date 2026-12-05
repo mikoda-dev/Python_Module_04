@@ -53,7 +53,7 @@ def ft_archive_creation(data: str) -> None:
             file.close()
     except OSError as e:
         sys.stderr.write(f"[STDERR] Error saving file '{new_file}': {e}\n")
-        sys.stderr.write("Data not saved.\n")
+        print("Data not saved.")
     else:
         print(f"Data saved in file '{new_file}'")
 
